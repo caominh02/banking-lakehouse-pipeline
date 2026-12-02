@@ -1,0 +1,12 @@
+# Môi trường ảo Python
+.venv/
+__pycache__/
+*.pyc
+
+# File chứa mật khẩu thật
+.env
+
+# Dữ liệu tạm của Docker hoặc file dữ liệu lớn
+data/
+*.parquet
+*.duckdb

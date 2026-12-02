@@ -1,0 +1,34 @@
+services:
+  postgres_source:
+    image: postgres:15-alpine
+    container_name: banking_postgres_source
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      # Lưu dữ liệu DB bền vững trên máy
+      - postgres_data:/var/lib/postgresql/data
+      # Tự động chạy file SQL tạo bảng ngay lần đầu khởi động
+      - ./sql/init_source_db.sql:/docker-entrypoint-initdb.d/init.sql
+
+  minio_lake:
+    image: minio/minio:latest
+    container_name: banking_minio_lake
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    ports:
+      - "${MINIO_API_PORT}:9000"      # Cổng dùng cho code Python/DuckDB kết nối
+      - "${MINIO_CONSOLE_PORT}:9001"  # Cổng giao diện Web cho người dùng mở bằng trình duyệt
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  minio_data:
