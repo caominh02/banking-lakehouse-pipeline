@@ -16,16 +16,13 @@ services:
       - ./sql/init_source_db.sql:/docker-entrypoint-initdb.d/init.sql
 
   minio_lake:
-    image: minio/minio:latest
+    image: chrislusf/seaweedfs:latest
     container_name: banking_minio_lake
     restart: unless-stopped
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    command: server /data --console-address ":9001"
+    command: server -filer -s3 -s3.port=9000 -dir=/data
     ports:
-      - "${MINIO_API_PORT}:9000"      # Cổng dùng cho code Python/DuckDB kết nối
-      - "${MINIO_CONSOLE_PORT}:9001"  # Cổng giao diện Web cho người dùng mở bằng trình duyệt
+      - "${MINIO_API_PORT}:9000"      # Cổng S3 API cho Python/DuckDB kết nối
+      - "${MINIO_CONSOLE_PORT}:8888"  # Cổng giao diện Web (Filer UI) mở bằng trình duyệt
     volumes:
       - minio_data:/data
 
