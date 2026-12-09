@@ -1,0 +1,28 @@
+====================================================================
+THÔNG TIN KẾT NỐI POSTGRESQL (DBEAVER) & DATA LAKE (SEAWEEDFS)
+====================================================================
+
+1. KẾT NỐI POSTGRESQL TRÊN DBEAVER (Core Banking Mock)
+--------------------------------------------------------------------
+- Driver:   PostgreSQL (PostgreSQL standard driver)
+- Host:     localhost
+- Port:     5432
+- Database: core_banking
+- Username: bank_admin
+- Password: xem dòng POSTGRES_PASSWORD trong file .env (mặc định: bank_secret_123)
+
+* Đường dẫn xem 3 bảng nguồn trên DBeaver:
+  core_banking -> Schemas -> public -> Tables (customers, accounts, transactions)
+
+
+2. DATA LAKE - SEAWEEDFS (Thay thế MinIO - chuẩn S3)
+--------------------------------------------------------------------
+- Giao diện Web (mở bằng trình duyệt): http://localhost:9001/buckets/
+- Cổng S3 API (dùng cho code Python/DuckDB): http://localhost:9000
+
+* Lệnh tạo Bucket "banking-lakehouse" (chỉ cần chạy 1 lần duy nhất,
+  hoặc chạy lại nếu trước đó lỡ xóa sạch Volume bằng lệnh "docker compose down -v"):
+
+Invoke-WebRequest -Method Put -Uri http://localhost:9000/banking-lakehouse
+
+(Thành công khi Terminal báo StatusCode : 200 và tải lại trang web cổng 9001 thấy thư mục banking-lakehouse)

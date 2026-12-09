@@ -1,0 +1,31 @@
+====================================================================
+CẨM NANG LỆNH GIT & GITHUB
+Dùng cuối mỗi buổi làm việc để lưu phiên bản code an toàn
+====================================================================
+
+1. QUY TRÌNH ĐẨY CODE LÊN GITHUB (4 BƯỚC)
+--------------------------------------------------------------------
+# Bước 1: Kiểm tra những file nào vừa sửa
+# QUAN TRỌNG: Kiểm tra chắc chắn KHÔNG thấy file ".env" hoặc thư mục ".venv"
+git status
+
+# Bước 2: Đưa tất cả file đã sửa vào khu vực chuẩn bị gửi
+git add .
+
+# (Hoặc chỉ đưa riêng 1 file cụ thể, ví dụ docker-compose.yml)
+git add docker-compose.yml
+
+# Bước 3: Đóng gói kèm lời nhắn mô tả ngắn gọn việc vừa làm
+git commit -m "Mo ta ngan gon viec vua lam"
+
+# Bước 4: Đẩy lên GitHub (thành công khi dòng cuối hiện "main -> main")
+git push
+
+
+2. CÁC LỆNH KHỞI TẠO & KIỂM TRA KHÁC
+--------------------------------------------------------------------
+# Khởi tạo Git cho thư mục dự án mới (chỉ chạy 1 lần đầu)
+git init
+
+# Kiểm tra phiên bản Git
+git --version

@@ -1,0 +1,38 @@
+====================================================================
+CẨM NANG LỆNH PYTHON & MÔI TRƯỜNG ẢO (.venv)
+Hệ điều hành: Windows (PowerShell trong VS Code)
+====================================================================
+
+1. BẬT / TẮT MÔI TRƯỜNG ẢO HÀNG NGÀY
+--------------------------------------------------------------------
+# Bật môi trường ảo (Thành công khi đầu dòng hiện chữ "(.venv)")
+.\.venv\Scripts\Activate.ps1
+
+# (Nếu Terminal đang dùng CMD thay vì PowerShell thì dùng lệnh này)
+.\.venv\Scripts\activate.bat
+
+# Tắt / thoát khỏi môi trường ảo khi không dùng nữa
+deactivate
+
+
+2. XỬ LÝ LỖI POWERSHELL CHẶN CHẠY SCRIPT (.ps1)
+--------------------------------------------------------------------
+Nếu gặp chữ đỏ "running scripts is disabled on this system", chạy lệnh sau 1 lần
+(hỏi xác nhận thì gõ Y rồi Enter), sau đó bật lại .venv:
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+(Hoặc chỉ mở quyền tạm thời cho phiên Terminal hiện tại):
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+
+3. CÀI ĐẶT THƯ VIỆN & KHỞI TẠO MÔI TRƯỜNG
+--------------------------------------------------------------------
+# Cài toàn bộ thư viện trong file requirements.txt (Nhớ kiểm tra đang có "(.venv)")
+pip install -r requirements.txt
+
+# Tạo mới môi trường ảo (chỉ chạy 1 lần lúc mới dựng dự án)
+python -m venv .venv
+
+# Kiểm tra phiên bản Python
+python --version

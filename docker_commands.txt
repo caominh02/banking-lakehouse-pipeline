@@ -1,0 +1,67 @@
+====================================================================
+CẨM NANG LỆNH DOCKER - DỰ ÁN BANKING LAKEHOUSE PIPELINE
+Thư mục dự án: D:\project\banking-lakehouse-pipeline
+====================================================================
+
+1. QUY TRÌNH MỞ LẠI HÀNG NGÀY (Khi bắt đầu ngồi vào làm)
+--------------------------------------------------------------------
+Bước 1: Mở phần mềm Docker Desktop, chờ góc dưới bên trái hiện màu xanh "Engine running".
+Bước 2: Mở Terminal trong VS Code (Ctrl + ~) và chạy:
+
+# Khởi động lại các container đã tạm dừng từ hôm trước (giữ nguyên dữ liệu)
+docker compose start
+
+# Kiểm tra cả 2 container đều hiện trạng thái "Up ..."
+docker ps
+
+* Lưu ý: Nếu vừa sửa file docker-compose.yml hoặc trước đó đã chạy "docker compose down",
+  hãy dùng lệnh sau thay cho "start":
+docker compose up -d
+
+
+2. QUY TRÌNH TẮT HÀNG NGÀY (Khi nghỉ làm để nhẹ RAM / tắt máy)
+--------------------------------------------------------------------
+# Tạm dừng toàn bộ container (KHÔNG mất dữ liệu DB và Bucket)
+docker compose stop
+
+* Muốn giải phóng tối đa RAM: chuột phải biểu tượng Docker ở khay hệ thống -> Quit Docker Desktop.
+
+
+3. BẢNG TRA CỨU CÁC LỆNH DOCKER COMPOSE THƯỜNG DÙNG
+--------------------------------------------------------------------
+- docker compose start
+  + Tác dụng: Bật lại container đang tạm dừng.
+  + Dữ liệu DB & Bucket: KHÔNG mất.
+
+- docker compose stop
+  + Tác dụng: Tạm dừng container (không xóa vỏ).
+  + Dữ liệu DB & Bucket: KHÔNG mất.
+
+- docker compose up -d
+  + Tác dụng: Tạo mới / cập nhật cấu hình và bật chạy ngầm (-d = detached).
+  + Dữ liệu DB & Bucket: KHÔNG mất.
+
+- docker compose restart
+  + Tác dụng: Tắt rồi bật lại ngay lập tức khi DB/Data Lake bị treo.
+  + Dữ liệu DB & Bucket: KHÔNG mất.
+
+- docker compose down
+  + Tác dụng: Dừng và xóa vỏ container + mạng ảo (vẫn giữ nguyên ổ đĩa Volume).
+  + Dữ liệu DB & Bucket: KHÔNG mất.
+
+- docker compose down -v
+  + Tác dụng: Dừng, xóa vỏ container VÀ XÓA SẠCH Ổ ĐĨA VOLUME (-v).
+  + CẢNH BÁO: MẤT SẠCH dữ liệu DB và Bucket (chỉ dùng khi muốn làm sạch từ đầu).
+
+- docker ps
+  + Tác dụng: Xem các container ĐANG CHẠY (kiểm tra cột STATUS có đang "Up" không).
+
+- docker ps -a
+  + Tác dụng: Xem TẤT CẢ container (bao gồm cả container đã tắt "Exited").
+
+- docker compose logs --tail 50
+  + Tác dụng: Xem 50 dòng log gần nhất của tất cả container để soi lỗi.
+
+- docker compose logs -f postgres_source
+  + Tác dụng: Xem log trực tiếp của PostgreSQL (nhấn Ctrl + C để thoát).
+  + Đổi "postgres_source" thành "minio_lake" để xem log của Data Lake (SeaweedFS).
